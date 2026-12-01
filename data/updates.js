@@ -1,4 +1,5 @@
-// Add newest entries at the top. Avoid posting planned work as completed updates.
+// Add newest entries at the top. Avoid posting planned work as completed.
 window.UPDATES = [
+ {date:'2026-12-01',project:'Project Lab',type:'release',title:{pl:'Project Hub 1.0.1 — porządki i filtrowanie publiczne',en:'Project Hub 1.0.1 — cleanup and public-project filtering'},description:{pl:'Dodano jawne oznaczenie projektów publicznych, ograniczono katalog i roadmapy do publicznie oznaczonych projektów, poprawiono etykiety dostępności i stan przycisków filtrów oraz menu. Usunięto zbędny plik.',en:'Added explicit public-project flags, limited catalog and roadmaps to public projects, improved accessibility labels and filter-button state, and removed an extraneous file.'},tags:['Project Hub','1.0.1','UX','Cleanup']},
  {date:'2026-12-01',project:'Project Lab',type:'launch',title:{pl:'Rozpoczęcie Project Hub',en:'Project Hub kickoff'},description:{pl:'Uruchomienie centralnego miejsca prezentującego projekty, aktualny fokus, plany i historię zmian. Ten wpis dokumentuje start hubu, nie aktualizację innych aplikacji.',en:'Starting a central place to showcase projects, focus, plans and change history. This entry documents the hub launch, not updates to other apps.'},tags:['Project Hub','Portfolio']}
 ];
