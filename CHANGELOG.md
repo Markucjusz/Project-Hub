@@ -1,7 +1,13 @@
 # Changelog
 
-## 1.0.0 — 2026-12-01
-- Initial Project Hub package.
-- Added Current Focus, project catalog/filter, statuses, roadmap, development log, Future Ideas.
-- Added Polish/English switch, responsive layout, favicon and basic SEO/Open Graph metadata.
-- Separated editable content into data files.
+## 1.0.1 — 2026-12-01
+- Projects are now explicitly marked with `public: true`; only public projects appear in the portfolio and related roadmap cards.
+- Current Focus selects only from public projects.
+- Development log shows only Project Lab and public-project entries.
+- Filter buttons expose their selected state via `aria-pressed`.
+- Language and mobile menu buttons get clearer accessible labels.
+- Added a clearer empty state for public updates.
+- Removed stray file `js/app,js`.
+
+## 1.0 — 2026-12-01
+- Initial bilingual Project Hub release.
