@@ -11,3 +11,9 @@
 
 ## 1.0 — 2026-12-01
 - Initial bilingual Project Hub release.
+
+## 1.0.2 — 2026-12-03
+- Updated the development log with verified work on HomeFit Tracker, FlowOptima Sim, Odkrywam Przyszłość and Kroniki Cienia.
+- Reworked project roadmaps to reflect current implementation status and concrete next verification steps.
+- Removed an obsolete roadmap entry that was not part of the public project catalog.
+- Clarified the Project Lab brand and the existing Project-Hub repository/URL naming.
