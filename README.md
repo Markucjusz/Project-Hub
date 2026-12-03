@@ -1,6 +1,6 @@
-# Markucjusz Project Lab — Project Hub 1.0.1
+# Markucjusz Project Lab — portfolio publicznych projektów (Project Hub 1.0.2)
 
-Responsive bilingual (PL/EN) static portfolio hub built with vanilla HTML, CSS and JavaScript for GitHub Pages.
+Responsive bilingual (PL/EN) static portfolio hub built with vanilla HTML, CSS and JavaScript for GitHub Pages. Public-facing brand: **Project Lab**; repository and Pages URL remain **Project-Hub** for continuity.
 
 ## Features
 - Current Focus section (public projects only)
