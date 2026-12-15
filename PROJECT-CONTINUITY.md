@@ -1,7 +1,8 @@
 # PROJECT CONTINUITY — Markucjusz / Project Lab
 
 > Centralny dokument ciągłości prac. Aktualizuj go po istotnych decyzjach, wdrożeniach, testach i zmianach planu. W razie utraty historii czatu zacznij od tego pliku, a następnie zweryfikuj stan repozytoriów i otwartych PR-ów.  
-> Ostatnia aktualizacja: 2026-12-15.
+ > Ostatnia aktualizacja: 2026-12-15.
+> Tryb: **żywy backup — aktualizowany po każdej istotnej sesji i decyzji projektowej.**
 
 ## 1. Cel dokumentu
 
@@ -185,3 +186,17 @@ Gdy użytkownik napisze, że kontynuujemy projekty lub utracił historię:
 
 ---
 Ten dokument jest roboczym źródłem ciągłości, a nie zastępstwem dla repozytoriów, testów i aktualnego stanu GitHub. Po każdej większej decyzji lub zakończonym etapie aktualizuj go.
+
+## 11. Protokół żywego backupu — zasada stała
+
+Ten dokument jest obowiązkowym punktem kontrolnym przy dalszej pracy nad portfolio i projektami.
+
+- **Po każdej istotnej sesji pracy** zaktualizuj ten plik przed zakończeniem: wykonane zmiany, repozytorium i branch, commit lub PR (jeśli dotyczy), status testów, decyzje użytkownika, otwarte problemy i najbliższy krok.
+- **Po każdej nowej decyzji użytkownika** zapisz ją w odpowiedniej sekcji, szczególnie jeśli zmienia zakres, kolejność, wygląd, prywatność lub kompatybilność.
+- **Po zamknięciu etapu** oznacz poprzedni etap jako zakończony dopiero po potwierdzeniu wymaganych testów; odróżniaj test automatyczny od testu użytkownika.
+- **Przed rozpoczęciem nowego zadania po przerwie** odczytaj ten plik i sprawdź bieżący stan repozytoriów/PR. Nie zakładaj, że zapisany status nadal jest aktualny.
+- Nie zapisuj sekretów, tokenów, danych logowania, prywatnych danych ani szczegółów prywatnych repozytoriów.
+- Jeśli praca nie zmieniła stanu, nie twórz sztucznego wpisu — pozostaw dokument bez zmian.
+- W razie większej reorganizacji portfolio aktualizuj też README i właściwe dokumenty projektowe, ale ten plik pozostaje centralnym indeksem ciągłości.
+
+**Zasada odzyskiwania:** w nowej rozmowie użytkownik może wkleić link do tego pliku i napisać „kontynuuj według backupu”. Wtedy odczytaj dokument, zweryfikuj GitHub i przejdź do najbliższego uzgodnionego kroku bez ponownego ustalania zapisanych decyzji.
