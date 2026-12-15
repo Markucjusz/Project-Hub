@@ -266,3 +266,41 @@ Użytkownik wyraźnie zatwierdził scalenie PR #2. Operacja zakończyła się su
 - Weryfikacja live URL przez narzędzie przeglądania nie powiodła się z powodu niedostępności strony w tym narzędziu. W razie potrzeby poproś użytkownika o odświeżenie aplikacji i potwierdzenie wdrożenia; nie zakładaj jeszcze niezależnie zweryfikowanego deployu.
 - **Etap PWA 1.1 uznajemy za scalony i testy funkcjonalne za potwierdzone.** Ostatni krok operacyjny to potwierdzenie aktualnej wersji na GitHub Pages (może wymagać chwili na publikację).
 - Następny etap zgodnie z decyzją użytkownika: rozpocząć Markucjusz App Hub wewnątrz istniejącego repozytorium Project-Hub / Project Lab. Przed implementacją przeprowadzić audyt aktualnego repozytorium, branchy i struktury; zachować istniejące sekcje, styl PL/EN i regułę public-only. Nie tworzyć nowego repozytorium.
+
+
+## 16. Markucjusz App Hub 1.0 — implementacja przygotowana do testów (2026-12-15)
+
+Użytkownik potwierdził, że poprzedni etap Odkrywam-Przyszłość PWA działa, i zlecił wdrożenie kolejnego etapu: Markucjusz App Hub wewnątrz istniejącego Project Lab.
+
+### Audyt przed implementacją
+- Repozytorium: `Markucjusz/Project-Hub`, publiczne, domyślna gałąź `main`.
+- Stack: statyczny HTML/CSS/JavaScript, bez frameworka.
+- Audytowane pliki: `index.html`, `css/style.css`, `js/app.js`, `js/language.js`, `data/projects.js`, `data/roadmap.js`, `data/updates.js`, `data/ideas.js`, README.
+- Na początku audytu nie było otwartych PR dla Project-Hub. Utworzono gałąź `app-hub-1.0` z `main`.
+- Istniejący filtr projektów korzysta z jawnego `public:true`; nowy App Hub otrzymał osobną allowlistę w `data/apps.js`.
+
+### Zakres przygotowanej implementacji
+- Dodano sekcję App Hub i link w głównej nawigacji.
+- Dodano osobny katalog danych `data/apps.js` i moduł renderujący `js/app-hub.js`.
+- Dodano filtry: wszystkie, aplikacje, PWA, eksperymenty.
+- Karty pokazują opis, status, etykietę wersji, dostępność PWA oraz bezpośrednie linki uruchomienia i repozytorium.
+- Dodano ogólne instrukcje instalacji PWA z zastrzeżeniem, że możliwości zależą od przeglądarki/urządzenia i nie oznaczają pełnej pracy offline.
+- Dodano tłumaczenia PL/EN i responsywne style.
+- Zaktualizowano README i Development Log.
+- Katalog zawiera wyłącznie jawnie wymienione publiczne pozycje: Odkrywam Przyszłość, HomeFit Tracker, Kroniki Cienia, FlowOptima SIM oraz publiczną demonstrację Kroniki Cienia Portal.
+- Personal Organizer celowo pominięty. Nie skanowano ani nie ujawniono żadnych prywatnych repozytoriów.
+
+### Pull Request i testy
+- PR: https://github.com/Markucjusz/Project-Hub/pull/1
+- Tytuł: `Markucjusz App Hub 1.0 — public app catalogue`
+- Branch: `app-hub-1.0` → `main`
+- Head SHA przy utworzeniu PR: `f1749be87447c1c0cb6175da6b05931fb0aa83c4`.
+- PR jest otwarty, nie scalony.
+- Zmienione pliki: `README.md`, `css/style.css`, `data/apps.js`, `data/updates.js`, `index.html`, `js/app-hub.js`, `js/language.js`.
+- Nie znaleziono workflow run dla head SHA w evencie pull_request w chwili kontroli. Nie deklarować testów CI jako zaliczonych.
+- Kod i pliki zostały ponownie odczytane z gałęzi PR; kontrola źródła nie zastępuje testu w przeglądarce.
+- Nadal wymagane: sprawdzenie statusu PR/CI, test manualny desktop/mobile, przełączanie PL/EN, filtrów, linków Uruchom/GitHub, responsywności i zachowania dotychczasowych sekcji.
+- Nie scalaj PR bez wyraźnej zgody użytkownika.
+
+### Najbliższy krok
+Poprosić użytkownika o otwarcie podglądu PR/strony z gałęzi i wykonanie krótkiego testu wizualno-funkcjonalnego. Po poprawkach i potwierdzeniu testów przedstawić podsumowanie i osobno poprosić o zgodę na merge. Po merge sprawdzić publikację GitHub Pages i zaktualizować ten backup.
