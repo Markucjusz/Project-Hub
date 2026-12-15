@@ -311,3 +311,15 @@ Poprosić użytkownika o otwarcie podglądu PR/strony z gałęzi i wykonanie kr�
 - PR #1 nadal otwarty, `mergeable=true`, `merged=false`; head SHA bez zmian: `f1749be87447c1c0cb6175da6b05931fb0aa83c4`.
 - Ponowne sprawdzenie workflow runs dla eventów `pull_request` i `push` na tym SHA zwróciło pustą listę. Brak potwierdzonego wyniku CI; nie oznaczać kontroli automatycznych jako zaliczonych.
 - Kolejny krok: uzyskać wyraźną zgodę użytkownika na merge PR #1 (preferowana metoda squash). Po scaleniu sprawdzić publikację Pages i zaktualizować backup.
+
+
+### App Hub 1.0 — scalony do main (2026-12-15)
+- Użytkownik wyraźnie zatwierdził merge PR #1.
+- PR #1 scalony pomyślnie metodą squash.
+- Merge commit: `b4994745aa325534a4730effe732cc1a8cd3b7b4`.
+- Gałąź docelowa: `main`; App Hub 1.0 znajduje się już w głównej gałęzi.
+- Potwierdzono odczytem `index.html` z `main`, że sekcja App Hub i skrypty `data/apps.js` oraz `js/app-hub.js` są obecne.
+- Użytkownik wcześniej potwierdził ręczny test funkcjonalny App Hub jako działający.
+- Nie znaleziono workflow run dla eventu `push` na merge SHA. Nie deklarować CI jako zaliczonego.
+- Publikacja GitHub Pages po merge nie została jeszcze niezależnie zweryfikowana. Użytkownik powinien odświeżyć stronę https://markucjusz.github.io/Project-Hub/ (najlepiej twarde odświeżenie / Ctrl+F5) i potwierdzić, że App Hub jest widoczny w wersji publicznej.
+- Następny krok: potwierdzenie wdrożenia live. Potem aktualizacja App Hub/Project Lab w razie potrzeby i wybór kolejnego etapu według roadmapy; nie dodawać prywatnych repozytoriów.
