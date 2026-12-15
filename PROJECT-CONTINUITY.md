@@ -200,3 +200,27 @@ Ten dokument jest obowiązkowym punktem kontrolnym przy dalszej pracy nad portfo
 - W razie większej reorganizacji portfolio aktualizuj też README i właściwe dokumenty projektowe, ale ten plik pozostaje centralnym indeksem ciągłości.
 
 **Zasada odzyskiwania:** w nowej rozmowie użytkownik może wkleić link do tego pliku i napisać „kontynuuj według backupu”. Wtedy odczytaj dokument, zweryfikuj GitHub i przejdź do najbliższego uzgodnionego kroku bez ponownego ustalania zapisanych decyzji.
+
+
+## 12. Decyzja z 2026-12-15 — kolejność PWA i App Hub
+
+Użytkownik zatwierdził kolejność prac:
+1. Dokończyć Odkrywam-Przyszłość PWA 1.1.
+2. Następnie rozpocząć Markucjusz App Hub wewnątrz istniejącego Project Lab (repozytorium `Project-Hub`), bez tworzenia nowego repozytorium.
+
+### Stan audytu Odkrywam-Przyszłość PWA 1.1
+- PR: https://github.com/Markucjusz/Odkrywam-Przyszlosc/pull/2 — nadal otwarty, nie scalony; ostatni odczyt stanu: `open`, `mergeable=true`.
+- Branch: `pwa-1.1-hardening`.
+- Ostatni head SHA widziany podczas audytu: `f6fc155ce8bdc935cd24964902d541fb0828b68d`.
+- Workflow `PWA validation`, run `49560390920`, zakończony `success`; job `validate-pwa` i wszystkie jego kroki zakończone sukcesem.
+- Sprawdzono implementację blokady zewnętrznych linków offline w `assets/js/app.js`: obsługa linku w podglądzie artykułu, karcie wyróżnionej, kartach listy i odnośniku NASA korzysta z `guardExternalSource`.
+- Service Worker: cache shell z wersjonowaniem, sieć-najpierw dla danych newsów/APOD i fallback strony startowej; manifest `manifest.json` zawiera nazwę, scope, tryb standalone i ikony SVG.
+- Użytkownik wcześniej potwierdził działanie instalacji/uruchomienia na Androidzie i Chrome desktop. Potwierdził również, że zapisane artykuły są dostępne offline w aplikacji, ale oryginalna witryna wydawcy wymaga internetu.
+- **Do potwierdzenia przez użytkownika:** ponowny test offline po ostatnich poprawkach — kliknięcie linku do źródła ma pozostać w aplikacji i pokazać komunikat o wymaganym internecie. Nie oznaczać jako zaliczonego przed potwierdzeniem.
+- Po teście sprawdzić ponownie PR/workflow, przedstawić podsumowanie i poprosić użytkownika o osobną zgodę na merge. Nie scalać PR bez zgody.
+
+### Zakres App Hub po zamknięciu PWA 1.1
+- App Hub będzie częścią Project Lab i zachowa dotychczasowy styl oraz PL/EN.
+- Sekcje/funkcje: katalog aplikacji, instrukcje instalacji PWA, bezpośrednie uruchamianie, publiczne eksperymenty i historia aktualizacji.
+- Karty aplikacji: ikona, opis, status, wersja, link uruchomienia oraz informacja instalacyjna, jeśli PWA.
+- Bezwzględna reguła: prezentować wyłącznie publiczne projekty; nie ujawniać prywatnych repozytoriów ani danych. Personal Organizer nie trafia do publicznego App Hub, dopóki nie zostanie osobno zatwierdzony bezpieczny zakres publiczny.
