@@ -247,3 +247,22 @@ Użytkownik potwierdził: **„offline działa”** po ostatnich poprawkach PWA 
 - Workflow PWA validation dla tego head SHA: run 49560390920, status completed, conclusion success.
 - Zestaw testów wymaganych przed merge jest więc potwierdzony: instalacja Android/Chrome, działanie desktopowe, zapisane artykuły offline w aplikacji oraz poprawione zachowanie offline dla linków zewnętrznych (ostatni test potwierdzony przez użytkownika).
 - **Następny krok: uzyskać wyraźną zgodę użytkownika na scalenie PR #2. Nie scalaj bez tej zgody.** Po merge sprawdzić wdrożenie GitHub Pages i rozpocząć App Hub w Project Lab zgodnie z zatwierdzoną kolejnością.
+
+
+## 15. Scalenie Odkrywam-Przyszłość PWA 1.1 — 2026-12-15
+
+Użytkownik wyraźnie zatwierdził scalenie PR #2. Operacja zakończyła się sukcesem.
+
+- Repozytorium: Markucjusz/Odkrywam-Przyszlosc
+- PR: https://github.com/Markucjusz/Odkrywam-Przyszlosc/pull/2
+- Tytuł: PWA 1.1 — wzmocnienie instalacji i trybu offline
+- Metoda: squash
+- Status po operacji: closed, merged=true.
+- Merge commit SHA: 5cbd42ea1b09e68aa4d2a6b0aee2ac1517cbcfd9.
+- Zweryfikowano przez ponowny odczyt PR: GitHub potwierdza merged=true i datę scalenia 2026-12-15.
+- Testy użytkownika przed scaleniem: instalacja Android/Chrome, działanie desktopowe i tryb offline — potwierdzone.
+- Workflow walidacyjny PR dla head SHA f6fc155ce8bdc935cd24964902d541fb0828b68d: run 49560390920, conclusion success.
+- Nie znaleziono w odczycie workflow uruchomienia push dla merge commit SHA; nie należy twierdzić, że osobny workflow po merge przeszedł.
+- Weryfikacja live URL przez narzędzie przeglądania nie powiodła się z powodu niedostępności strony w tym narzędziu. W razie potrzeby poproś użytkownika o odświeżenie aplikacji i potwierdzenie wdrożenia; nie zakładaj jeszcze niezależnie zweryfikowanego deployu.
+- **Etap PWA 1.1 uznajemy za scalony i testy funkcjonalne za potwierdzone.** Ostatni krok operacyjny to potwierdzenie aktualnej wersji na GitHub Pages (może wymagać chwili na publikację).
+- Następny etap zgodnie z decyzją użytkownika: rozpocząć Markucjusz App Hub wewnątrz istniejącego repozytorium Project-Hub / Project Lab. Przed implementacją przeprowadzić audyt aktualnego repozytorium, branchy i struktury; zachować istniejące sekcje, styl PL/EN i regułę public-only. Nie tworzyć nowego repozytorium.
