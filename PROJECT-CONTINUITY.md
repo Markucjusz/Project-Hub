@@ -235,3 +235,15 @@ Użytkownik wyjaśnił, że opcja instalacji PWA na Androidzie w Chrome była do
 - Wcześniejsze potwierdzenie działania na komputerze pozostaje aktualne.
 - Nie wprowadzaj zmian w ikonach/manifestach wyłącznie z powodu wcześniejszego nieporozumienia dotyczącego lokalizacji opcji instalacji.
 - Nadal warto wykonać końcowy test offline po ostatnich poprawkach guardów linków zewnętrznych. Po tym sprawdzić aktualny PR i workflow, a następnie poprosić użytkownika o zgodę na merge.
+
+
+## 14. Końcowy test offline — potwierdzenie użytkownika (2026-12-15)
+
+Użytkownik potwierdził: **„offline działa”** po ostatnich poprawkach PWA 1.1.
+
+- Test manualny trybu offline po poprawkach został zaliczony przez użytkownika.
+- Wcześniej potwierdzono również instalację na Androidzie w Chrome (opcja instalacji była w innym miejscu menu niż pasek adresu) oraz działanie na komputerze.
+- Aktualny PR #2: otwarty, nie scalony, mergeable=true; branch pwa-1.1-hardening, head SHA f6fc155ce8bdc935cd24964902d541fb0828b68d.
+- Workflow PWA validation dla tego head SHA: run 49560390920, status completed, conclusion success.
+- Zestaw testów wymaganych przed merge jest więc potwierdzony: instalacja Android/Chrome, działanie desktopowe, zapisane artykuły offline w aplikacji oraz poprawione zachowanie offline dla linków zewnętrznych (ostatni test potwierdzony przez użytkownika).
+- **Następny krok: uzyskać wyraźną zgodę użytkownika na scalenie PR #2. Nie scalaj bez tej zgody.** Po merge sprawdzić wdrożenie GitHub Pages i rozpocząć App Hub w Project Lab zgodnie z zatwierdzoną kolejnością.
