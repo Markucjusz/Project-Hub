@@ -32,3 +32,7 @@ Copy an entry in `data/updates.js`, update date/project/title/description/tags, 
 
 ## Adding a project
 Give it a unique ID, category, status, bilingual description/currentGoal/nextStep and links. Set `public: true` only if you intend it to appear publicly. Supported categories: `tools`, `industrial`, `games`, `science`, `experiments`.
+
+## Project continuity backup
+
+The living project backup records permanent working rules, confirmed decisions, project status, roadmap and recovery instructions: [PROJECT-CONTINUITY.md](PROJECT-CONTINUITY.md). Update it after every significant project session or decision.
