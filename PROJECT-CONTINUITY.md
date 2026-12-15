@@ -1,0 +1,187 @@
+# PROJECT CONTINUITY — Markucjusz / Project Lab
+
+> Centralny dokument ciągłości prac. Aktualizuj go po istotnych decyzjach, wdrożeniach, testach i zmianach planu. W razie utraty historii czatu zacznij od tego pliku, a następnie zweryfikuj stan repozytoriów i otwartych PR-ów.  
+> Ostatnia aktualizacja: 2026-12-15.
+
+## 1. Cel dokumentu
+
+Ten plik jest trwałym punktem odzyskiwania kontekstu dla portfolio i projektów Markucjusza. Ma pozwolić kontynuować pracę bez ponownego ustalania podstawowych zasad, decyzji, celów i kolejności etapów.
+
+Nie traktuj opisanych tu statusów jako wiecznie aktualnych: przed kolejną implementacją sprawdź stan GitHub, branch, commity, PR-y, workflow i działającą stronę.
+
+## 2. Zasady stałe — obowiązują we wszystkich projektach
+
+1. **Project Lab jest centralnym portfolio.** Główny adres: https://markucjusz.github.io/Project-Hub/
+2. **Jednolity odnośnik:** każda publiczna strona projektu i README repozytorium powinny zawierać odnośnik do Project Lab jako miejsca prezentującego pozostałe projekty. Nie kieruj w tym miejscu do przypadkowego, pojedynczego projektu ani wyłącznie do profilu GitHub.
+3. **Bezpośrednie linki pozostają:** linki „Uruchom”, „Zagraj”, demo i dokumentacja konkretnego projektu nadal prowadzą bezpośrednio do właściwego zasobu. Link do Project Lab jest dodatkowym wspólnym punktem nawigacji, a nie zamiennikiem linku do aplikacji.
+4. **Tylko publiczne repozytoria mogą być pokazywane w portfolio, katalogu aplikacji, publicznej roadmapie i dzienniku.** Nigdy nie odkrywaj, nie wyświetlaj, nie dodawaj automatycznie ani nie ujawniaj prywatnych repozytoriów lub ich szczegółów. W danych Project Lab publikacja ma być jawna (np. `public: true`).
+5. Zachowuj istniejący wygląd, działające funkcje, dane użytkownika i kompatybilność wsteczną. Nie usuwaj ani nie zmieniaj mechanik lub formatu zapisów bez uzasadnienia i testów.
+6. Pracuj etapami, w małych i możliwych do zweryfikowania zmianach. Najpierw audyt i plan, potem implementacja, testy, dopiero potem publikacja/merge.
+7. Nie scalaj PR ani nie wykonuj nieodwracalnych zmian bez wyraźnej zgody użytkownika.
+8. Nie deklaruj testu, wdrożenia ani sukcesu, jeśli nie zostały rzeczywiście sprawdzone. Oddzielaj: zmieniono kod, workflow przeszedł, użytkownik przetestował, wdrożono na stronie.
+9. Preferuj prosty, czytelny, utrzymywalny kod i interfejs. Unikaj niepotrzebnego mnożenia repozytoriów i projektów.
+10. Komunikacja z użytkownikiem: po polsku, konkretnie, krok po kroku. Wyjaśniaj ryzyka i proś o decyzję tylko tam, gdzie jest ona rzeczywiście potrzebna.
+
+## 3. Portfolio i publiczne projekty
+
+Główne portfolio: https://markucjusz.github.io/Project-Hub/  
+Repozytorium: https://github.com/Markucjusz/Project-Hub
+
+Publiczne projekty potwierdzone w portfolio / kolejce prac:
+- Odkrywam-Przyszlosc — https://markucjusz.github.io/Odkrywam-Przyszlosc/
+- kroniki-cienia — https://markucjusz.github.io/kroniki-cienia/
+- kroniki-cienia-portal — https://markucjusz.github.io/kroniki-cienia-portal/
+- HomeFit-Tracker — https://markucjusz.github.io/HomeFit-Tracker/
+- flow-optima-sim — https://markucjusz.github.io/flow-optima-sim/
+- Project-Hub / Project Lab — https://markucjusz.github.io/Project-Hub/
+
+Lista nie jest upoważnieniem do automatycznego publikowania innych repozytoriów. Przed dodaniem nowego projektu sprawdź jego widoczność i upewnij się, że jest publiczny.
+
+### Ujednolicone odnośniki do Project Lab — stan 2026-12-15
+
+Zaktualizowano publiczne strony i README pięciu projektów:
+- Odkrywam-Przyszlosc — zmiany na gałęzi `pwa-1.1-hardening`, ponieważ PR PWA 1.1 pozostaje otwarty.
+- kroniki-cienia — zmiany na `main`.
+- kroniki-cienia-portal — zmiany na `main`.
+- HomeFit-Tracker — zmiany na `main`.
+- flow-optima-sim — zmiany na `main`.
+
+Na stronach dodano link do Project Lab w dolnej części interfejsu/stopce; w README dodano sekcję „Portfolio autora”. Bezpośrednie linki do aplikacji pozostały. Po scaleniu PR Odkrywam-Przyszłość sprawdź, czy link z gałęzi PWA jest już widoczny na stronie GitHub Pages.
+
+## 4. PWA — kolejność wdrażania
+
+Zaakceptowana kolejność:
+1. Odkrywam-Przyszłość.
+2. HomeFit Tracker.
+3. Kroniki Cienia.
+4. FlowOptima SIM.
+5. Personal Organizer — na końcu, po zabezpieczeniu danych i rozdzieleniu wersji demo/publicznej od prywatnej.
+
+PWA nie wymaga publikacji w Google Play. GitHub Pages może hostować aplikację instalowaną bezpośrednio z przeglądarki.
+
+### Odkrywam-Przyszłość — PWA 1.1
+
+Repo: https://github.com/Markucjusz/Odkrywam-Przyszlosc  
+PR: https://github.com/Markucjusz/Odkrywam-Przyszlosc/pull/2  
+Branch: `pwa-1.1-hardening`
+
+Zakres przygotowany:
+- manifest i ikony PWA;
+- Service Worker, wersjonowanie cache i precache;
+- strategia sieć-najpierw dla aktualizowanych danych z kopią offline;
+- zachowanie istniejących danych LocalStorage;
+- komunikat o braku połączenia;
+- dokumentacja ograniczeń i checklista testów;
+- zabezpieczenie linków do zewnętrznych źródeł: offline kliknięcie ma pozostać w aplikacji i pokazać komunikat, że oryginalna strona wydawcy wymaga internetu.
+
+Ważne ograniczenie potwierdzone przez użytkownika:
+- zapisane artykuły są dostępne offline wewnątrz aplikacji;
+- przejście do oryginalnej strony źródłowej wymaga internetu — zewnętrzna witryna nie staje się częścią lokalnej kopii aplikacji;
+- nie obiecuj pełnej dostępności zewnętrznych stron, obrazów, fontów, GoatCounter ani świeżych danych RSS offline.
+
+Testy zgłoszone przez użytkownika:
+- instalacja i uruchomienie na Androidzie: działa bezbłędnie;
+- test w Chrome na komputerze: użytkownik potwierdził, że działa;
+- zachowanie offline i linków źródłowych po ostatniej poprawce należy jeszcze zweryfikować ponownie na wdrożonej wersji.
+
+Status PR: według ostatniego sprawdzenia PR #2 był otwarty i nie scalony. Nie scalaj bez potwierdzenia wymaganych testów i wyraźnej zgody użytkownika. Po testach sprawdź workflow i stronę GitHub Pages.
+
+## 5. Katalog aplikacji w Project Lab — Markucjusz App Hub
+
+Użytkownik zaakceptował koncepcję katalogu aplikacji jako części istniejącego Project Lab — nie tworzyć osobnego repozytorium.
+
+Planowana sekcja/katalog:
+- Aplikacje — katalog gotowych aplikacji.
+- Zainstaluj — instrukcje instalacji PWA.
+- Uruchom — bezpośrednie przejście do aplikacji.
+- Eksperymenty — projekty demonstracyjne (tylko publiczne).
+- Aktualizacje — historia rozwoju aplikacji.
+
+Karta aplikacji powinna zawierać: ikonę, krótki opis, status, wersję, link „Uruchom” oraz informację instalacyjną, jeśli aplikacja jest PWA.
+
+Zachować obecną estetykę Project Lab i obsługę PL/EN. Dodać katalog jako odrębną sekcję z własną nawigacją, nie naruszając istniejących sekcji (Current Focus, Projects, Roadmap, Development Log, Future Ideas, About). W katalogu pokazywać wyłącznie projekty publiczne.
+
+Status: kierunek zaakceptowany, implementacja katalogu jeszcze nierozpoczęta.
+
+## 6. Najważniejsze projekty — cele i uzgodnione ograniczenia
+
+### HomeFit Tracker
+Repo: https://github.com/Markucjusz/HomeFit-Tracker  
+Live: https://markucjusz.github.io/HomeFit-Tracker/
+
+- Zatwierdzony rozwój 0.2, pełny zakres.
+- Zachować dotychczasowy wygląd i działające funkcje.
+- Priorytet: historia treningów, statystyki i analiza progresu.
+- Projekt rozwijać w kierunku PWA jako drugi po Odkrywam-Przyszłość.
+- Dane użytkownika i istniejące zapisy wymagają ochrony przy każdej zmianie.
+
+### Kroniki Cienia — gra i portal
+Gra: https://markucjusz.github.io/kroniki-cienia/  
+Portal: https://markucjusz.github.io/kroniki-cienia-portal/  
+Repozytoria: `kroniki-cienia`, `kroniki-cienia-portal`.
+
+- Zachować mechaniki, fabułę i kompatybilność istniejących zapisów.
+- Użytkownik zatwierdził styl ilustracji „painted” / mroczne fantasy; animacje pozostają na później.
+- Każda obecna i przyszła klasa ma mieć wariant męski i żeński. Warianty różnią się wyglądem/ilustracją; nie wymagają odrębnych mechanik ani statystyk.
+- Prace graficzne prowadzić etapami, zaczynając od Wojownika — Strażnika Popiołów, a następnie pozostałe klasy.
+- Użytkownik zatwierdza koncepcje przed publikacją. Nie scalaj PR bez zgody.
+- Poprawiono układ gry w oknie; komentarze mogą pozostawać poniżej obszaru przewijania. Użytkownik potwierdził, że okno dopasowuje się do gry i nie pokazuje komentarzy w obszarze gry.
+
+### FlowOptima SIM
+Repo: https://github.com/Markucjusz/flow-optima-sim  
+Live: https://markucjusz.github.io/flow-optima-sim/
+
+- Symulator przepływu produkcji; opisywać uczciwie jako uproszczony model, nie pełny cyfrowy bliźniak.
+- Użytkownik potwierdził, że poprawiony model dostępności i dashboard działają.
+- Zachować jawne założenia obliczeniowe i ograniczenia modelu.
+- Projekt ma być osobno prezentowany na LinkedIn, nie tylko przez stronę twórcy.
+- W kolejce PWA po Kronikach Cienia.
+
+### Personal Organizer
+Repozytorium ma charakter mieszany: przygotowywana wersja demonstracyjna/publiczna i prywatne dane użytkownika.
+- Nie dodawać do publicznego App Hub ani portfolio jako gotowej publicznej aplikacji, dopóki użytkownik nie zatwierdzi zakresu publicznego i zabezpieczenia danych.
+- Dane osobiste muszą pozostać prywatne. Nie ujawniać prywatnych repozytoriów ani danych.
+- Rozwój obejmował branch `public-release-preparation`, moduł Projects i poprawki CI; przed kontynuacją sprawdzić aktualny stan branchy, PR i testów.
+
+## 7. Project Lab — kierunek rozwoju
+
+- Project Lab jest centralnym, publicznym portfolio twórcy.
+- Zachować jasny, prosty interfejs, polski i angielski, sekcje projektów, Current Focus, roadmapę, dziennik zmian i Future Ideas.
+- Katalog aplikacji ma być częścią Project Lab.
+- Statystyki publicznych projektów mogą korzystać z prywatnego licznika GoatCounter; nie ujawniać prywatnych danych.
+- Nie publikować prywatnych pomysłów, repozytoriów, danych ani szczegółów.
+- W razie zmiany nazwy marketingowej zachować spójność: marka „Project Lab”, repozytorium/URL pozostaje `Project-Hub`, chyba że użytkownik wyraźnie zdecyduje inaczej.
+
+## 8. Sposób prowadzenia prac
+
+Dla każdego etapu:
+1. Sprawdź repozytorium, branch, ostatnie commity, otwarte PR-y, workflow i stronę live.
+2. Porównaj stan faktyczny z tym dokumentem i zgłoś rozbieżności.
+3. Przygotuj krótki plan i wskaż ryzyka.
+4. Wdrażaj małe zmiany, zachowując istniejące funkcje i dane.
+5. Uruchom dostępne testy automatyczne.
+6. Poproś użytkownika o test manualny tam, gdzie potrzebny jest prawdziwy telefon/przeglądarka.
+7. Nie scalaj PR bez zgody użytkownika.
+8. Po zatwierdzeniu zaktualizuj README, changelog lub dokumentację właściwego projektu.
+9. Zaktualizuj ten plik po istotnej zmianie: status, commit/PR, testy, decyzje i następny krok.
+
+## 9. Instrukcja odzyskania kontekstu w nowej rozmowie
+
+Gdy użytkownik napisze, że kontynuujemy projekty lub utracił historię:
+- zacznij od tego pliku;
+- sprawdź aktualny stan GitHub i live stron, nie polegaj wyłącznie na zapisanym statusie;
+- zachowaj wszystkie zasady z sekcji 2;
+- nie pytaj ponownie o decyzje, które są już tu zapisane;
+- przedstaw krótko aktualny stan, rozbieżności i jeden najbardziej sensowny następny krok;
+- przed pracą w prywatnym repozytorium lub publikacją prywatnych informacji uzyskaj jasne upoważnienie i przestrzegaj zasady public-only dla portfolio.
+
+## 10. Najbliższe kroki
+
+1. Dokończyć testy PWA 1.1 Odkrywam-Przyszłość (Android/Chrome, w tym zachowanie offline i linków źródłowych), sprawdzić workflow i PR #2; merge tylko po zgodzie użytkownika.
+2. Rozpocząć projekt katalogu Markucjusz App Hub wewnątrz Project Lab.
+3. Następnie przygotować HomeFit Tracker jako PWA, bez naruszania historii i zapisów.
+4. Kontynuować PWA dla Kronik Cienia, a potem FlowOptima SIM.
+5. Personal Organizer pozostawić na końcu, po bezpiecznym rozdzieleniu wersji publicznej i prywatnej.
+
+---
+Ten dokument jest roboczym źródłem ciągłości, a nie zastępstwem dla repozytoriów, testów i aktualnego stanu GitHub. Po każdej większej decyzji lub zakończonym etapie aktualizuj go.
