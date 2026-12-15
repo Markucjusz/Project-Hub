@@ -224,3 +224,14 @@ Użytkownik zatwierdził kolejność prac:
 - Sekcje/funkcje: katalog aplikacji, instrukcje instalacji PWA, bezpośrednie uruchamianie, publiczne eksperymenty i historia aktualizacji.
 - Karty aplikacji: ikona, opis, status, wersja, link uruchomienia oraz informacja instalacyjna, jeśli PWA.
 - Bezwzględna reguła: prezentować wyłącznie publiczne projekty; nie ujawniać prywatnych repozytoriów ani danych. Personal Organizer nie trafia do publicznego App Hub, dopóki nie zostanie osobno zatwierdzony bezpieczny zakres publiczny.
+
+
+## 13. Potwierdzenie instalacji Android — 2026-12-15
+
+Użytkownik wyjaśnił, że opcja instalacji PWA na Androidzie w Chrome była dostępna w innym miejscu menu niż pasek adresu. Po odnalezieniu jej potwierdził: **„działa wszystko”**.
+
+- Problem z pozornym brakiem opcji instalacji nie był błędem aplikacji ani manifestu — użytkownik po prostu szukał opcji w innym miejscu interfejsu Chrome.
+- Instalacja PWA na Androidzie/Chrome jest potwierdzona przez użytkownika.
+- Wcześniejsze potwierdzenie działania na komputerze pozostaje aktualne.
+- Nie wprowadzaj zmian w ikonach/manifestach wyłącznie z powodu wcześniejszego nieporozumienia dotyczącego lokalizacji opcji instalacji.
+- Nadal warto wykonać końcowy test offline po ostatnich poprawkach guardów linków zewnętrznych. Po tym sprawdzić aktualny PR i workflow, a następnie poprosić użytkownika o zgodę na merge.
