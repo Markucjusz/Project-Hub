@@ -304,3 +304,10 @@ Użytkownik potwierdził, że poprzedni etap Odkrywam-Przyszłość PWA działa,
 
 ### Najbliższy krok
 Poprosić użytkownika o otwarcie podglądu PR/strony z gałęzi i wykonanie krótkiego testu wizualno-funkcjonalnego. Po poprawkach i potwierdzeniu testów przedstawić podsumowanie i osobno poprosić o zgodę na merge. Po merge sprawdzić publikację GitHub Pages i zaktualizować ten backup.
+
+
+### Uzupełnienie po teście użytkownika — App Hub 1.0 (2026-12-15, 16:51)
+- Użytkownik potwierdził: „działa dalej” — ręczny test bieżącej wersji App Hub zakończony pozytywnie.
+- PR #1 nadal otwarty, `mergeable=true`, `merged=false`; head SHA bez zmian: `f1749be87447c1c0cb6175da6b05931fb0aa83c4`.
+- Ponowne sprawdzenie workflow runs dla eventów `pull_request` i `push` na tym SHA zwróciło pustą listę. Brak potwierdzonego wyniku CI; nie oznaczać kontroli automatycznych jako zaliczonych.
+- Kolejny krok: uzyskać wyraźną zgodę użytkownika na merge PR #1 (preferowana metoda squash). Po scaleniu sprawdzić publikację Pages i zaktualizować backup.
