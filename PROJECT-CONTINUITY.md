@@ -359,3 +359,34 @@ Head SHA po przygotowaniu PWA: `e1dca3b88b081d674bf9342c047358c1aa6d697c`
 
 ### Następny krok
 Przekazać użytkownikowi link do PR #1 i poprosić o testy manualne. Naprawić ewentualne regresje, ponownie sprawdzić CI i stan PR, a następnie poprosić osobno o zgodę na merge. Po scaleniu sprawdzić GitHub Pages i aktualizować Project Lab/App Hub, że HomeFit jest PWA dopiero po potwierdzonym wdrożeniu.
+
+
+## 18. HomeFit Tracker 0.3 — zabezpieczenie danych i testy zgodności (2026-12-17)
+
+Repo: https://github.com/Markucjusz/HomeFit-Tracker  
+Live (gałąź main): https://markucjusz.github.io/HomeFit-Tracker/  
+PR draft: https://github.com/Markucjusz/HomeFit-Tracker/pull/1  
+Branch: `homefit-0.2-history-progress` → `main`  
+Aktualny head SHA: `a8d8fc166b3e634fdf43bdb19e4a4da37d58ce40`
+
+### Istotne rozróżnienie środowisk
+- Użytkownik testował publiczny GitHub Pages (main), a nie podgląd zmian z PR.
+- PR #1 jest nadal otwarty i draft, `merged=false`; zmiany 0.3 i zabezpieczenia danych nie są jeszcze na live.
+- Potwierdzono, że `main` nadal wskazuje starszy plik `js/app.js`; branch PR zawiera zmiany.
+- W historii Actions widoczne są udane wdrożenia Pages dla starszych commitów, ale nie dla aktualnego head PR. Nie traktować tego jako testu zmian 0.3.
+
+### Zmiany zabezpieczające na branchu PR
+- Dodano wspólny odczyt kolekcji JSON z Local Storage i walidację, że kolekcja jest tablicą.
+- Przed migracją formatu zapisywana jest pierwsza surowa kopia kolekcji z kluczem `-backup-v1`.
+- Jeśli rekord planu lub historii ma nierozpoznany format, aplikacja nie zapisuje po cichu przefiltrowanej kolekcji z powrotem do Local Storage.
+- Zapisy planów i historii są blokowane, gdy odczyt/migracja nie są bezpieczne.
+- Normalizator historii odrzuca błędne elementy zamiast pomijać je i prezentować niepełny rekord.
+- Normalizator planów analogicznie nie akceptuje częściowo błędnych list ćwiczeń.
+- README uzupełniono o zasady przechowywania i ochrony danych.
+- Commity wprowadzające zabezpieczenia: `791bc710`, `5c934960`, `a8d8fc16`; dokumentacja: `7dbe224f`.
+
+### Ograniczenia i wymagane testy
+- Nie wykonano jeszcze testów w prawdziwej przeglądarce ani automatycznych testów jednostkowych dla migracji.
+- Przed merge trzeba przetestować: poprawne plany, poprawną historię, nieprawidłowy JSON, błędny rekord, kopię surowych danych, blokadę zapisu, ponowne uruchomienie, PWA online/offline i instalację.
+- Nie scalać PR bez wyraźnej zgody użytkownika.
+- Po testach użytkownika i ewentualnych poprawkach dopiero poprosić o zgodę na merge. Następnie sprawdzić publikację Pages i potwierdzić aktualną wersję na live.
