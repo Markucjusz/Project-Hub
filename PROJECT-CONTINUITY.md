@@ -323,3 +323,39 @@ Poprosić użytkownika o otwarcie podglądu PR/strony z gałęzi i wykonanie kr�
 - Nie znaleziono workflow run dla eventu `push` na merge SHA. Nie deklarować CI jako zaliczonego.
 - Publikacja GitHub Pages po merge nie została jeszcze niezależnie zweryfikowana. Użytkownik powinien odświeżyć stronę https://markucjusz.github.io/Project-Hub/ (najlepiej twarde odświeżenie / Ctrl+F5) i potwierdzić, że App Hub jest widoczny w wersji publicznej.
 - Następny krok: potwierdzenie wdrożenia live. Potem aktualizacja App Hub/Project Lab w razie potrzeby i wybór kolejnego etapu według roadmapy; nie dodawać prywatnych repozytoriów.
+
+
+## 17. HomeFit Tracker 0.3 — PWA i rozwój historii (2026-12-17)
+
+Repozytorium: https://github.com/Markucjusz/HomeFit-Tracker  
+Live: https://markucjusz.github.io/HomeFit-Tracker/  
+PR: https://github.com/Markucjusz/HomeFit-Tracker/pull/1  
+Branch PR: `homefit-0.2-history-progress` → `main`  
+Head SHA po przygotowaniu PWA: `e1dca3b88b081d674bf9342c047358c1aa6d697c`
+
+### Zakres przygotowany
+- Zintegrowano istniejącą aktualizację 0.2 (historia, czas trwania, statystyki, wykres 8 tygodni i porównanie progresu) z PWA 1.0.
+- Dodano `manifest.json`, `sw.js`, `js/pwa.js`, ikony SVG 192/512, wskaźnik online/offline i przycisk instalacji.
+- Service Worker precache'uje powłokę aplikacji i bazę ćwiczeń; nawigacja ma fallback do `index.html`.
+- README opisuje PWA i ograniczenia lokalnego przechowywania danych.
+- Zachowano dotychczasowe klucze Local Storage: `homefit-workout-draft`, `homefit-saved-workouts`, `homefit-workout-history`.
+- Dane treningowe nadal pozostają lokalne; nie dodano synchronizacji ani wysyłania ich na serwer.
+
+### Stan GitHub i testów
+- Wykryto istniejący PR #1 w wersji draft; zamiast tworzyć duplikat, zachowano ten PR i poszerzono jego zakres do wersji 0.3.
+- PR #1 pozostaje otwarty i draft, `mergeable=true`, `merged=false`; head SHA `e1dca3b88b081d674bf9342c047358c1aa6d697c`.
+- Zmienione pliki: README.md, css/style.css, icons/homefit-192.svg, icons/homefit-512.svg, index.html, js/app.js (zawartość 0.2), js/pwa.js, manifest.json, sw.js.
+- Nie znaleziono workflow run dla head SHA w evencie pull_request. Nie deklarować CI jako zaliczonego.
+- Kod i pliki zostały odczytane z gałęzi PR, ale nie wykonano jeszcze pełnych testów w przeglądarce ani na telefonie.
+- Nie scalaj PR bez wyraźnej zgody użytkownika.
+
+### Testy manualne wymagane przed merge
+1. Otworzyć podgląd PR na desktopie i telefonie.
+2. Sprawdzić istniejące plany, draft oraz historię sprzed aktualizacji — nic nie może zniknąć.
+3. Utworzyć, zapisać, uruchomić i zakończyć trening; sprawdzić czas trwania i statystyki.
+4. Sprawdzić bibliotekę ćwiczeń, filtry, nawigację, timer i responsywność.
+5. Zainstalować PWA na Androidzie/Chrome i desktopie, jeśli przeglądarka udostępnia instalację.
+6. Po pierwszym uruchomieniu online przełączyć urządzenie w tryb offline i sprawdzić otwieranie aplikacji oraz bazy ćwiczeń.
+
+### Następny krok
+Przekazać użytkownikowi link do PR #1 i poprosić o testy manualne. Naprawić ewentualne regresje, ponownie sprawdzić CI i stan PR, a następnie poprosić osobno o zgodę na merge. Po scaleniu sprawdzić GitHub Pages i aktualizować Project Lab/App Hub, że HomeFit jest PWA dopiero po potwierdzonym wdrożeniu.
