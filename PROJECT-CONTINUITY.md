@@ -390,3 +390,32 @@ Aktualny head SHA: `a8d8fc166b3e634fdf43bdb19e4a4da37d58ce40`
 - Przed merge trzeba przetestować: poprawne plany, poprawną historię, nieprawidłowy JSON, błędny rekord, kopię surowych danych, blokadę zapisu, ponowne uruchomienie, PWA online/offline i instalację.
 - Nie scalać PR bez wyraźnej zgody użytkownika.
 - Po testach użytkownika i ewentualnych poprawkach dopiero poprosić o zgodę na merge. Następnie sprawdzić publikację Pages i potwierdzić aktualną wersję na live.
+
+
+## 19. HomeFit Tracker 0.3 — automatyczne testy ochrony danych (2026-12-17)
+
+Repo: https://github.com/Markucjusz/HomeFit-Tracker  
+PR: https://github.com/Markucjusz/HomeFit-Tracker/pull/1  
+Branch: `homefit-0.2-history-progress` → `main`  
+Head SHA po ostatniej aktualizacji README: `187667238877959089ff1b632d44051b7a06038d`
+
+### Wydzielony, testowalny moduł Local Storage
+- Dodano `js/storage.js` jako wspólny moduł odczytu, backupu i zapisu kolekcji.
+- `js/app.js` korzysta teraz z tego modułu dla planów i historii.
+- Dodano skrypt modułu do `index.html` przed `app.js`.
+- Service Worker otrzymał cache shell v2 i precache `js/storage.js`, aby nowy moduł działał także offline.
+- Zapis kolekcji respektuje flagę bezpieczeństwa i nie nadpisuje danych, gdy kolekcja zawiera nierozpoznane rekordy lub kopia przed migracją nie powiodła się.
+
+### Testy automatyczne
+- Dodano `tests/storage/storage.test.js` i `npm test` (Node.js built-in test runner).
+- 8 przypadków: brak danych, poprawna kolekcja, migracja z backupem, nieznane rekordy i blokada zapisu, błędny JSON, nieprawidłowy kształt danych, zachowanie pierwszej kopii, błąd zapisu/quota.
+- Dodano workflow `.github/workflows/storage-tests.yml` uruchamiany dla pull requestów do main oraz push do main/gałęzi roboczej.
+- Potwierdzony wynik workflow dla aktualnego head SHA `187667238877959089ff1b632d44051b7a06038d`: event `pull_request`, status completed, conclusion success. Run #12.
+- Wcześniejszy head SHA `a16200db415bde564b941c35db942edc48de6a27` również przeszedł workflow dla push i pull_request.
+
+### Stan i następne kroki
+- PR #1 nadal draft, otwarty, niescalony.
+- Nie wykonano jeszcze manualnych testów pełnej aplikacji w przeglądarce ani instalowanej PWA.
+- W szczególności sprawdzić zapis/odczyt planu, zakończenie treningu i zapis historii, odświeżenie, uruchomienie offline oraz aktualizację Service Workera.
+- Nie scalać PR bez osobnej, wyraźnej zgody użytkownika.
+- Po testach manualnych i ewentualnych poprawkach ponownie sprawdzić Actions, następnie poprosić użytkownika o decyzję dotyczącą merge.
