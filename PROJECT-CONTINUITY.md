@@ -514,3 +514,12 @@ Ostatni zweryfikowany head SHA: `c05d912f610d361e3c8928f6de14d9a7976b30d7`
 
 ### Następny etap po zamknięciu 0.3
 Zgodnie z zaakceptowaną roadmapą przejść do HomeFit Tracker 0.3.1: eksport/import kopii danych JSON, potwierdzenie przed nadpisaniem i informacja o dacie ostatniej kopii. Nie rozpoczynać 0.3.1 przed zamknięciem i weryfikacją 0.3.
+
+
+### Uzupełnienie weryfikacji 0.3 — 2026-12-18
+- Workflow dla head SHA `c05d912f610d361e3c8928f6de14d9a7976b30d7` zakończyły się sukcesem: push #27 i pull_request #28.
+- Wykonano dodatkowy przegląd `index.html`: usunięto powielony link do Project Lab, dopasowano kolor motywu strony do manifestu i wskazano favicon PNG.
+- Aktualny head PR po tej poprawce: `a8cef01eddcf2855af6846ed39368262ea96fd76`.
+- Po poprawce uruchomiły się nowe workflow: push #29 i pull_request #30; w chwili aktualizacji backupu oba miały status `queued`, więc ich wyniku jeszcze nie potwierdzono.
+- Potwierdzono w drzewie GitHub obecność obu plików PNG oraz wpisy PNG w manifeście i precache Service Workera.
+- PR #1 nadal otwarty, Draft i niescalony.
