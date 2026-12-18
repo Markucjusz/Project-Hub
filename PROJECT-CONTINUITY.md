@@ -566,3 +566,35 @@ Użytkownik potwierdził zaliczenie wszystkich pięciu testów manualnych dla bi
 - **Nie potwierdzono jeszcze niezależnie publikacji GitHub Pages po merge.** Nie deklarować wdrożenia live jako zakończonego, dopóki nie sprawdzimy statusu Pages i użytkownik nie potwierdzi wersji na stronie.
 - Następny krok: zweryfikować wdrożenie https://markucjusz.github.io/HomeFit-Tracker/ i poprosić użytkownika o odświeżenie/uruchomienie aplikacji oraz sprawdzenie, czy widzi wersję 0.3. Po potwierdzeniu przejść do etapu 0.3.1 — eksport/import kopii JSON z potwierdzeniem nadpisania i datą ostatniej kopii.
 - Zachować zasadę: dane są lokalne dla przeglądarki/profilu; eksport/import ma dać użytkownikowi przenośną kopię bez wprowadzania synchronizacji chmurowej.
+
+
+## 24. HomeFit Tracker 0.3.1 — PR kopii zapasowej JSON otwarty (2026-12-18)
+
+- Po potwierdzeniu przez użytkownika, że HomeFit Tracker 0.3 działa na GitHub Pages, rozpoczęto etap 0.3.1 zgodnie z roadmapą.
+- Repo: https://github.com/Markucjusz/HomeFit-Tracker
+- Branch: `homefit-0.3.1-data-backup`, utworzony z `main` po merge 0.3.
+- PR #2: https://github.com/Markucjusz/HomeFit-Tracker/pull/2
+- Tytuł: `HomeFit Tracker 0.3.1 — kopia zapasowa JSON`.
+- PR #2 jest otwarty jako Draft; nie scalony. Head SHA przy utworzeniu: `89647e373dc8c699d1161185400b9e62143e7617`.
+- Zmodyfikowano 7 plików: `js/storage.js`, `js/app.js`, `index.html`, `css/style.css`, `sw.js`, `README.md`, `tests/storage/storage.test.js`.
+
+### Zakres przygotowany na branchu PR
+- Eksportuje do JSON wersję roboczą, zapisane plany i historię treningów.
+- Import sprawdza aplikację, wersję formatu, strukturę JSON i normalizuje/odrzuca nieprawidłowe rekordy przed zapisaniem.
+- Przed importem pokazuje potwierdzenie, informuje o liczbie planów i wpisów historii.
+- Przed nadpisaniem tworzy lokalne kopie dotychczasowych wartości Local Storage; przy błędzie zapisu próbuje przywrócić poprzednie dane.
+- Wyświetla datę ostatniego eksportu lokalnie w danej przeglądarce.
+- Nie dodano chmury ani synchronizacji; plik kopii jest pobierany przez użytkownika.
+- Dodano panel w sekcji Postępy i historię, responsywne style, dokumentację README i podniesiono cache Service Workera do `homefit-shell-v4`.
+- Poprawiono `js/storage.js`, by zwracał oryginalny surowy tekst kolekcji jako `raw`, potrzebny istniejącemu mechanizmowi backupu migracji; dodano test tej właściwości.
+
+### Weryfikacja i ograniczenia
+- PR utworzony jako Draft; nie scalono i nie wdrożono na live.
+- Próba pobrania workflow runs dla head SHA `89647e373dc8c699d1161185400b9e62143e7617` w evencie pull_request zwróciła pustą listę. Nie ma jeszcze potwierdzonego wyniku CI dla PR #2.
+- Workflow `.github/workflows/storage-tests.yml` ma trigger push tylko dla `main` i starej gałęzi `homefit-0.2-history-progress`; pull_request do `main` powinien uruchamiać workflow, ale wynik dla PR #2 wymaga ponownego sprawdzenia. Rozważyć dopisanie nowej gałęzi do listy push, jeśli potrzebne.
+- Nie wykonano jeszcze pełnych testów manualnych eksportu/importu w przeglądarce.
+- Przed uznaniem etapu za gotowy należy przeprowadzić audyt kodu, testy automatyczne oraz testy manualne: eksport pliku, import do pustej/próbnej przeglądarki, odmowa importu, potwierdzenie zastąpienia, zachowanie danych po odświeżeniu i zachowanie danych po błędnym pliku.
+- **Nie scalaj PR #2 bez osobnej, wyraźnej zgody użytkownika.**
+
+### Następny krok
+Przejrzeć PR #2 i poprawić ewentualne problemy, uzyskać zielone testy automatyczne, następnie poprosić użytkownika o test eksportu/importu na urządzeniu. Dopiero po potwierdzeniu testów przedstawić podsumowanie i poprosić o zgodę na merge.
