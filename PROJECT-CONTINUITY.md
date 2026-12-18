@@ -1,7 +1,7 @@
 # PROJECT CONTINUITY — Markucjusz / Project Lab
 
 > Centralny dokument ciągłości prac. Aktualizuj go po istotnych decyzjach, wdrożeniach, testach i zmianach planu. W razie utraty historii czatu zacznij od tego pliku, a następnie zweryfikuj stan repozytoriów i otwartych PR-ów.  
- > Ostatnia aktualizacja: 2026-12-15.
+ > Ostatnia aktualizacja: 2026-12-18.
 > Tryb: **żywy backup — aktualizowany po każdej istotnej sesji i decyzji projektowej.**
 
 ## 1. Cel dokumentu
@@ -419,3 +419,64 @@ Head SHA po ostatniej aktualizacji README: `187667238877959089ff1b632d44051b7a06
 - W szczególności sprawdzić zapis/odczyt planu, zakończenie treningu i zapis historii, odświeżenie, uruchomienie offline oraz aktualizację Service Workera.
 - Nie scalać PR bez osobnej, wyraźnej zgody użytkownika.
 - Po testach manualnych i ewentualnych poprawkach ponownie sprawdzić Actions, następnie poprosić użytkownika o decyzję dotyczącą merge.
+
+
+## 20. HomeFit Tracker — zatwierdzona kolejność dalszego rozwoju (2026-12-18)
+
+Użytkownik zatwierdził poniższą kolejność prac. Jest to plan realizacji na przyszłość; samo zapisanie roadmapy nie oznacza, że te funkcje zostały już wdrożone.
+
+### Kolejność etapów
+
+1. **Dokończenie HomeFit Tracker 0.3 — PWA i ikony**
+   - Dodać ikony PNG 192×192 i 512×512 jako fallback kompatybilności, zachowując spójny projekt graficzny.
+   - Zaktualizować manifest, precache Service Workera i dokumentację.
+   - Ponownie sprawdzić workflow oraz kompletność plików.
+   - Przeprowadzić testy manualne PWA na urządzeniu i GitHub Pages.
+   - PR #1 pozostaje otwarty, draft i niescalony; nie scalać bez osobnej, wyraźnej zgody użytkownika.
+
+2. **HomeFit Tracker 0.3.1 — kopia zapasowa danych pod kontrolą użytkownika**
+   - Eksport planów i historii do pliku JSON.
+   - Import kopii na tym samym lub innym urządzeniu.
+   - Potwierdzenie i zabezpieczenie przed przypadkowym nadpisaniem danych.
+   - Informacja o dacie ostatniej kopii.
+   - Dane nadal lokalne; nie dodawać synchronizacji chmurowej bez osobnej decyzji.
+
+3. **HomeFit Tracker 0.3.2 — historia i statystyki**
+   - Liczba treningów w tygodniu i miesiącu.
+   - Łączny czas ćwiczeń.
+   - Liczba wykonanych serii i powtórzeń.
+   - Wykres regularności oraz porównanie bieżącego i poprzedniego miesiąca.
+   - Rozwijać istniejącą historię/statystyki, bez niepotrzebnego dublowania modułów.
+
+4. **HomeFit Tracker 0.3.3 — wygodniejszy przebieg treningu**
+   - Czytelne rozpoczęcie i zakończenie treningu.
+   - Automatyczne zapisywanie postępu w trakcie treningu.
+   - Licznik przerw między seriami.
+   - Możliwość poprawienia liczby powtórzeń/serii.
+   - Wyraźne oznaczenie wykonanych ćwiczeń.
+
+5. **HomeFit Tracker 0.4 — Exercise Visual Guide**
+   - Małe ilustracje przy ćwiczeniach oraz większy podgląd po wybraniu ćwiczenia.
+   - Dwie fazy ruchu: pozycja początkowa i końcowa.
+   - Krótki opis techniki i najczęstsze błędy.
+   - Spójny styl: nowoczesny podręcznik fitness, realistyczna uproszczona sylwetka, czytelne detale, bez kreskówkowej stylistyki.
+   - Ilustracje przechowywane lokalnie i dostępne offline.
+   - Zacząć od najważniejszych ćwiczeń z istniejącej biblioteki; nie obciążać niepotrzebnie ekranu treningu.
+
+6. **Późniejszy etap — rozbudowa planów treningowych**
+   - Kopiowanie istniejących planów.
+   - Zmiana kolejności ćwiczeń.
+   - Przypisywanie ćwiczeń do konkretnych dni.
+   - Oznaczanie dni treningowych i regeneracyjnych.
+   - Tworzenie kolejnego planu na podstawie poprzedniego.
+
+### Zasady realizacji
+- Trzymać się powyższej kolejności; nie rozpoczynać późniejszych etapów, zanim wcześniejsze nie zostaną zakończone i zweryfikowane.
+- Priorytet: bezpieczeństwo danych, prostota, szybkość działania i użyteczność offline.
+- Zachować dotychczasowy wygląd, działające funkcje i kompatybilność zapisów.
+- Po każdym istotnym etapie aktualizować README/dokumentację HomeFit oraz ten centralny backup.
+- Oddzielać implementację, testy automatyczne, testy manualne użytkownika i wdrożenie live.
+- Nie scalać PR ani nie publikować zmian bez wymaganej wyraźnej zgody użytkownika.
+
+### Najbliższy krok
+Wrócić do aktualnego PR HomeFit Tracker 0.3, zweryfikować jego bieżący stan na GitHub i dokończyć etap ikon PNG oraz testów PWA. Dopiero po zamknięciu 0.3 przejść do eksportu/importu kopii danych (0.3.1).
