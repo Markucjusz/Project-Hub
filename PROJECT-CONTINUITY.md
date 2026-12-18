@@ -598,3 +598,11 @@ Użytkownik potwierdził zaliczenie wszystkich pięciu testów manualnych dla bi
 
 ### Następny krok
 Przejrzeć PR #2 i poprawić ewentualne problemy, uzyskać zielone testy automatyczne, następnie poprosić użytkownika o test eksportu/importu na urządzeniu. Dopiero po potwierdzeniu testów przedstawić podsumowanie i poprosić o zgodę na merge.
+
+
+### Aktualizacja weryfikacji PR #2 — 2026-12-18
+- Użytkownik potwierdził: „Działa” po wdrożeniu i testowaniu funkcji kopii JSON.
+- GitHub Actions dla PR #2, head SHA `89647e373dc8c699d1161185400b9e62143e7617`: pull_request run #32 — `success`.
+- PR #2 jest teraz oznaczony jako Ready for review (`draft=false`), nadal `open`, `merged=false`, `mergeable=true`.
+- Nie wykonano merge ani wdrożenia na main/live.
+- Przed merge poprosić użytkownika o odrębną zgodę; po merge sprawdzić publikację Pages i potwierdzić wersję 0.3.1.
