@@ -606,3 +606,19 @@ Przejrzeć PR #2 i poprawić ewentualne problemy, uzyskać zielone testy automat
 - PR #2 jest teraz oznaczony jako Ready for review (`draft=false`), nadal `open`, `merged=false`, `mergeable=true`.
 - Nie wykonano merge ani wdrożenia na main/live.
 - Przed merge poprosić użytkownika o odrębną zgodę; po merge sprawdzić publikację Pages i potwierdzić wersję 0.3.1.
+
+
+## 25. HomeFit Tracker 0.3.1 — PR #2 scalony (2026-12-18)
+
+- Użytkownik wyraźnie zatwierdził merge PR #2.
+- PR: https://github.com/Markucjusz/HomeFit-Tracker/pull/2
+- Metoda: Squash and merge.
+- Status potwierdzony: `state=closed`, `merged=true`.
+- Merge commit SHA: `a1e206e629ec4e4b8889a34d6859196f9453a022`.
+- PR zawierał 7 plików, 209 additions i 6 deletions.
+- Testy manualne eksportu/importu: użytkownik potwierdził „Działa”.
+- CI dla PR head SHA `89647e373dc8c699d1161185400b9e62143e7617`: pull_request run #32 success.
+- Push workflow dla merge SHA `a1e206e629ec4e4b8889a34d6859196f9453a022`: run #33 w chwili sprawdzenia `queued`; nie deklarować jeszcze wyniku.
+- Publikacja GitHub Pages 0.3.1 wymaga potwierdzenia po merge; użytkownik powinien odświeżyć live i sprawdzić panel kopii.
+- Następny etap roadmapy: 0.3.2 — rozszerzenie historii/statystyk (treningi tydzień/miesiąc, łączny czas, serie/powtórzenia, regularność, porównanie miesięcy).
+- Nie scalaj kolejnych PR bez odrębnej, wyraźnej zgody użytkownika.
