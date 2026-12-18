@@ -523,3 +523,30 @@ Zgodnie z zaakceptowaną roadmapą przejść do HomeFit Tracker 0.3.1: eksport/i
 - Po poprawce uruchomiły się nowe workflow: push #29 i pull_request #30; w chwili aktualizacji backupu oba miały status `queued`, więc ich wyniku jeszcze nie potwierdzono.
 - Potwierdzono w drzewie GitHub obecność obu plików PNG oraz wpisy PNG w manifeście i precache Service Workera.
 - PR #1 nadal otwarty, Draft i niescalony.
+
+
+## 22. HomeFit Tracker 0.3 — testy manualne użytkownika zakończone (2026-12-18)
+
+Użytkownik potwierdził zaliczenie wszystkich pięciu testów manualnych dla bieżącego środowiska testowego:
+
+1. **Zapis planu:** utworzenie i zapis planu testowego, odświeżenie strony i ponowne otwarcie — OK.
+2. **Historia treningów:** ukończenie treningu, zapis w historii i zachowanie wpisu po odświeżeniu — OK.
+3. **PWA/offline:** instalacja aplikacji i uruchamianie/działanie bez internetu — OK.
+4. **Ponowne uruchomienie/aktualizacja:** po powrocie do sieci i ponownym uruchomieniu plan oraz historia pozostały dostępne — OK.
+5. **Test kopii/ochrony danych:** użytkownik potwierdził wykonanie etapu 5 — OK.
+
+### Aktualny stan GitHub — ponowna weryfikacja 2026-12-18
+- Repo: `Markucjusz/HomeFit-Tracker`.
+- PR #1: https://github.com/Markucjusz/HomeFit-Tracker/pull/1
+- Branch: `homefit-0.2-history-progress` → `main`.
+- Head SHA: `a8cef01eddcf2855af6846ed39368262ea96fd76`.
+- PR nadal `open`, `draft=true`, `merged=false`, `mergeable=true`; nie wykonano merge.
+- GitHub Actions dla aktualnego head SHA: workflow `HomeFit data safety tests`, pull_request run #30 — `success`; push run #29 — `success`.
+- Automatyczne testy obejmują 8 przypadków regresyjnych modułu Local Storage.
+- Testy manualne użytkownika oraz automatyczne testy ochrony danych są potwierdzone. Nie oznacza to jeszcze, że PR został scalony ani że zmiany 0.3 są opublikowane na GitHub Pages — branch PR jest oddzielony od `main`.
+
+### Decyzja / następny krok
+- Etap HomeFit Tracker 0.3 uznajemy za przetestowany na podstawie potwierdzeń użytkownika i zielonych workflow.
+- PR #1 pozostaje otwarty i niescalony. **Przed merge należy uzyskać osobną, wyraźną zgodę użytkownika.**
+- Po ewentualnym merge sprawdzić publikację GitHub Pages i poprosić użytkownika o potwierdzenie wersji live.
+- Dopiero po zamknięciu 0.3 rozpocząć 0.3.1: eksport/import kopii danych JSON, potwierdzenie przed nadpisaniem i informacja o dacie ostatniej kopii.
