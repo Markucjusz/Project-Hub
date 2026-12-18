@@ -550,3 +550,19 @@ Użytkownik potwierdził zaliczenie wszystkich pięciu testów manualnych dla bi
 - PR #1 pozostaje otwarty i niescalony. **Przed merge należy uzyskać osobną, wyraźną zgodę użytkownika.**
 - Po ewentualnym merge sprawdzić publikację GitHub Pages i poprosić użytkownika o potwierdzenie wersji live.
 - Dopiero po zamknięciu 0.3 rozpocząć 0.3.1: eksport/import kopii danych JSON, potwierdzenie przed nadpisaniem i informacja o dacie ostatniej kopii.
+
+
+## 23. HomeFit Tracker 0.3 — PR #1 scalony (2026-12-18)
+
+- Użytkownik wyraźnie zatwierdził scalenie PR #1.
+- PR: https://github.com/Markucjusz/HomeFit-Tracker/pull/1
+- Metoda: **Squash and merge**.
+- GitHub początkowo odmówił merge, ponieważ PR był w trybie Draft. PR został oznaczony jako Ready for review, a następnie scalony.
+- Potwierdzony wynik merge: `merged=true`, PR `state=closed`.
+- Merge commit SHA: `31f337c768b7ca069ed5422caf00059aadeded95`.
+- Head SHA scalonego PR: `a8cef01eddcf2855af6846ed39368262ea96fd76`.
+- PR zawiera 38 commitów, 15 zmienionych plików; zmiany obejmują HomeFit Tracker 0.3, PWA, historię/statystyki i ochronę danych.
+- Testy manualne użytkownika 1–5: OK. GitHub Actions dla head SHA: pull_request run #30 — success; push run #29 — success.
+- **Nie potwierdzono jeszcze niezależnie publikacji GitHub Pages po merge.** Nie deklarować wdrożenia live jako zakończonego, dopóki nie sprawdzimy statusu Pages i użytkownik nie potwierdzi wersji na stronie.
+- Następny krok: zweryfikować wdrożenie https://markucjusz.github.io/HomeFit-Tracker/ i poprosić użytkownika o odświeżenie/uruchomienie aplikacji oraz sprawdzenie, czy widzi wersję 0.3. Po potwierdzeniu przejść do etapu 0.3.1 — eksport/import kopii JSON z potwierdzeniem nadpisania i datą ostatniej kopii.
+- Zachować zasadę: dane są lokalne dla przeglądarki/profilu; eksport/import ma dać użytkownikowi przenośną kopię bez wprowadzania synchronizacji chmurowej.
