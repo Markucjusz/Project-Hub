@@ -622,3 +622,29 @@ Przejrzeć PR #2 i poprawić ewentualne problemy, uzyskać zielone testy automat
 - Publikacja GitHub Pages 0.3.1 wymaga potwierdzenia po merge; użytkownik powinien odświeżyć live i sprawdzić panel kopii.
 - Następny etap roadmapy: 0.3.2 — rozszerzenie historii/statystyk (treningi tydzień/miesiąc, łączny czas, serie/powtórzenia, regularność, porównanie miesięcy).
 - Nie scalaj kolejnych PR bez odrębnej, wyraźnej zgody użytkownika.
+
+
+## 26. Aktualizacja publicznych stron projektowych — HomeFit Tracker 0.3.1 (2026-12-18)
+
+Użytkownik potwierdził działanie HomeFit Tracker 0.3.1 na GitHub Pages. Zaktualizowano publiczne informacje o projekcie w repozytorium Project Hub oraz repozytorium samej aplikacji.
+
+### Project Lab / Project Hub — zmiany na main
+Repo: https://github.com/Markucjusz/Project-Hub
+- `data/apps.js`: HomeFit Tracker ma status Aktywna, wersję 0.3.1, `pwa:true`; opis podaje instalowalną PWA, offline po pierwszym załadowaniu oraz eksport/import JSON.
+- `data/projects.js`: opis projektu, cel bieżący i następny krok zaktualizowane do 0.3.1 i planu 0.3.2.
+- `data/roadmap.js`: etapy 0.3 i 0.3.1 oznaczone jako zakończone; 0.3.2 jako bieżący, następnie 0.3.3, 0.4 i 0.5.
+- `data/updates.js`: dodano wpis PL/EN z datą 2026-12-18 opisujący wydanie 0.3.1 i potwierdzone testy.
+
+### HomeFit Tracker — zmiany na main
+Repo: https://github.com/Markucjusz/HomeFit-Tracker
+- `index.html`: etykiety wersji zmienione z 0.3 na 0.3.1.
+- `README.md`: aktualizacja nagłówka i opisu wydania.
+
+### Ważne ograniczenie
+- Zmiany w Project Hub i HomeFit Tracker zapisano bezpośrednio na `main` przez GitHub connector. Nie wykonano dodatkowego PR dla tych zmian.
+- Nie sprawdzono jeszcze niezależnie publikacji GitHub Pages dla aktualizacji opisów Project Lab ani zmiany etykiet wersji HomeFit; linki i treść repozytoriów są zaktualizowane, ale użytkownik powinien odświeżyć strony i potwierdzić efekt.
+- Nie publikowano żadnych postów w mediach społecznościowych ani nie zmieniano LinkedIn.
+- Zachowano zasadę: publiczny katalog zawiera tylko jawnie zatwierdzone publiczne projekty; nie dodano prywatnych repozytoriów.
+
+### Następny etap HomeFit
+Po potwierdzeniu aktualizacji publicznych stron kontynuować roadmapę HomeFit Tracker 0.3.2 — rozszerzenie historii i statystyk tygodniowych/miesięcznych, czasu treningu, serii, powtórzeń i regularności.
