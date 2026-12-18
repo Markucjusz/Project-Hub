@@ -480,3 +480,37 @@ Użytkownik zatwierdził poniższą kolejność prac. Jest to plan realizacji na
 
 ### Najbliższy krok
 Wrócić do aktualnego PR HomeFit Tracker 0.3, zweryfikować jego bieżący stan na GitHub i dokończyć etap ikon PNG oraz testów PWA. Dopiero po zamknięciu 0.3 przejść do eksportu/importu kopii danych (0.3.1).
+
+
+
+## 21. HomeFit Tracker 0.3 — ikony PNG i aktualizacja PWA (2026-12-18)
+
+Repo: https://github.com/Markucjusz/HomeFit-Tracker  
+PR: https://github.com/Markucjusz/HomeFit-Tracker/pull/1  
+Branch: `homefit-0.2-history-progress` → `main`  
+Ostatni zweryfikowany head SHA: `c05d912f610d361e3c8928f6de14d9a7976b30d7`
+
+### Wykonane zmiany na branchu PR
+- Przygotowano minimalistyczne ikony aplikacji PNG: `icons/homefit-192.png` (192×192) i `icons/homefit-512.png` (512×512).
+- Zachowano dotychczasowe ikony SVG jako dodatkowe warianty/fallback.
+- Zaktualizowano `manifest.json`: PNG są pierwszymi wpisami ikon, z właściwymi rozmiarami i typem `image/png`.
+- Zaktualizowano `sw.js`: cache shell otrzymał wersję `homefit-shell-v3`; precache obejmuje oba PNG i istniejące SVG.
+- Zaktualizowano README: opis PWA, ikon, wymagań HTTPS/localhost i uruchomienia offline po pierwszym poprawnym załadowaniu online.
+- Zweryfikowano drzewo GitHub dla head SHA: oba PNG istnieją w repozytorium i mają oczekiwane rozmiary/ścieżki.
+- PR #1 nadal otwarty i draft, nie scalony. Nie wykonano merge.
+
+### Automatyczne testy
+- Workflow push dla head SHA `c05d912f610d361e3c8928f6de14d9a7976b30d7`: run #27, zakończony `success`.
+- Workflow pull_request dla tego samego SHA: run #28, w chwili zapisu backupu był `in_progress`; nie oznaczać go jeszcze jako zaliczonego.
+- Workflow runy dla poprzedniego head SHA `164df8f10a71eabcf87c07baa35ab7e9cf2e4948`: push #25 i pull_request #26 zakończone `success`.
+- Testy dotyczą modułu ochrony Local Storage; nie zastępują manualnego testu całej aplikacji ani PWA.
+
+### Co jeszcze jest potrzebne, aby zamknąć 0.3
+1. Sprawdzić zakończenie workflow pull_request #28 dla aktualnego head SHA.
+2. Przeprowadzić manualny test na GitHub Pages po scaleniu: otwarcie online, rejestracja/aktywacja Service Workera, instalacja, ponowne uruchomienie offline, dostępność powłoki aplikacji i bazy ćwiczeń.
+3. Przetestować zachowanie zapisów planów/historii po odświeżeniu i ponownym uruchomieniu aplikacji.
+4. Przed scaleniem uzyskać od użytkownika osobną, wyraźną zgodę. PR pozostaje niescalony.
+5. Po merge sprawdzić publikację Pages i poprosić użytkownika o potwierdzenie testu na jego urządzeniu.
+
+### Następny etap po zamknięciu 0.3
+Zgodnie z zaakceptowaną roadmapą przejść do HomeFit Tracker 0.3.1: eksport/import kopii danych JSON, potwierdzenie przed nadpisaniem i informacja o dacie ostatniej kopii. Nie rozpoczynać 0.3.1 przed zamknięciem i weryfikacją 0.3.
