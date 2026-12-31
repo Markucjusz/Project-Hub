@@ -648,3 +648,17 @@ Repo: https://github.com/Markucjusz/HomeFit-Tracker
 
 ### Następny etap HomeFit
 Po potwierdzeniu aktualizacji publicznych stron kontynuować roadmapę HomeFit Tracker 0.3.2 — rozszerzenie historii i statystyk tygodniowych/miesięcznych, czasu treningu, serii, powtórzeń i regularności.
+
+
+## 14. Elektronika Lab — publikacja 0.2 (2026-12-31)
+
+Repo: https://github.com/Markucjusz/elektronika-arduino  
+Live: https://markucjusz.github.io/elektronika-arduino/  
+PR wdrożeniowy: https://github.com/Markucjusz/elektronika-arduino/pull/1 — scalony 2026-12-31.
+
+- Publiczna platforma edukacyjna: cztery ścieżki nauki, 16 lekcji, katalog komponentów, kalkulatory (prawo Ohma, LED, dzielnik napięcia), dekoder rezystora 4-/5-paskowego i kategorie projektów.
+- Użytkownik potwierdził testem manualnym na telefonie wszystkie osiem obszarów: ładowanie/wygląd, nawigacja, otwieranie lekcji, brak duplikatów w encyklopedii, kalkulatory, dekoder, kategorie projektów i responsywność.
+- GitHub Actions run 4: https://github.com/Markucjusz/elektronika-arduino/actions/runs/52984957520 — success. Kroki potwierdzone: Node syntax checks, testy kalkulatorów, konfiguracja Pages, upload artefaktu i deploy.
+- Postęp nauki pozostaje lokalnie w przeglądarce; aplikacja nie wymaga konta ani backendu.
+- Następny etap: rozwój akademii równomiernie we wszystkich obszarach — encyklopedia, kalkulatory, materiały edukacyjne, laboratorium, projekty i diagnostyka. Najpierw plan i małe PR-y, zachowując istniejące funkcje.
+- Projekt dodawany do publicznego Project Lab na gałęzi `feature/add-elektronika-lab-portfolio`; nie scalać PR bez wyraźnej zgody użytkownika.
